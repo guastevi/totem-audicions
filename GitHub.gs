@@ -7,14 +7,22 @@
  * guastevi/totem-audicions. La pàgina és https://guastevi.github.io/totem-audicions/?n=1
  *
  * Instal·lació:
- *  1. Configuració del projecte > Propietats de l'script > afegir
- *     githubToken = la clau de GitHub (fine-grained, només aquest repositori,
- *     permís Contents: Read and write).
+ *  1. Executar githubClau() des del full: obre una finestra on la Laura enganxa
+ *     la clau de GitHub (fine-grained, només aquest repositori, Contents: Read
+ *     and write). Les Propietats de l'script no es poden editar a mà (>50).
  *  2. Executar githubSetup() un cop.
  * Els vídeos lleugers (vid/ID.mp4) els puja Claude a mà al repositori.
  */
 
 const GH = { REPO: 'guastevi/totem-audicions', BRANCA: 'main' };
+
+// Desa la clau de GitHub sense que ningú més la vegi (cal quan caduqui)
+function githubClau() {
+  const ui = SpreadsheetApp.getUi();
+  const r = ui.prompt('Clau de GitHub', 'Enganxa-hi la clau i clica D\'acord.', ui.ButtonSet.OK_CANCEL);
+  const clau = r.getResponseText().trim();
+  if (r.getSelectedButton() === ui.Button.OK && clau) props.setProperty('githubToken', clau);
+}
 
 function githubSetup() {
   ScriptApp.getProjectTriggers()
